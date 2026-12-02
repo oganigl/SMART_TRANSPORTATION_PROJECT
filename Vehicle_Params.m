@@ -48,11 +48,13 @@ w_input = 5; % Angular speed in the wheels
 delta_input = 0; % Yaw angle
 
 
-theta = 0; % Slope
+theta = deg2rad(7.0); % Slope
+
 udry = [1.11, 23.99, 0.52];
 uwet = [0.687, 33.822, 0.347];
 uice = [0.19, 94.13, 0.06];
 
-
+Feed_Forward_activate = 0;
 Vx_ini = 0;
-v= 1;
+v = 1;
+addpath(genpath("Functions"));
