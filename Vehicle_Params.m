@@ -16,6 +16,7 @@ global rho
 global theta
 global v
 
+global Ts
 %%% Vehicle geometry 
 m = 1400;     %Kg
 Iz = 1960;    %kg*m^2
@@ -47,6 +48,13 @@ time_sim = 10;
 w_input = 5; % Angular speed in the wheels
 delta_input = 0; % Yaw angle
 
+%%%% Discrete time 
+Ts = 0.01;
+
+%%% Optimizer Parameters
+Q = diag([1, 1]);
+R = 1;
+
 
 theta = deg2rad(7.0); % Slope
 
@@ -58,3 +66,4 @@ Feed_Forward_activate = 0;
 Vx_ini = 0;
 v = 1;
 addpath(genpath("Functions"));
+run("controller_creation.m")
