@@ -23,7 +23,7 @@ c= Car*(lr^2)+Caf*(lf^2);
 A = [a/(m*vx), -vx-(b/(m*vx));
     -b/(Iz*vx), -c/(Iz*vx)] ;
 Ad = eye(2)+Ts*A; 
-B = [Caf/m*vx; Caf*lf/Iz];
+B = [Caf/(m*vx); (Caf*lf)/Iz];
 Bd =  Ts*B;
 %%%%%%%%%%% 
 x0 =[betha;dpsi];
