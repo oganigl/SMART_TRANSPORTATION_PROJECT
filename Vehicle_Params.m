@@ -22,6 +22,7 @@ Iz = 1960;    %kg*m^2
 lf = 1.177;    %m
 lr = 1.358;    %m
 
+
 %%% Aerodynamics params
 Cd = 0.35; % aerodynamic drag
 Af = 2.14;
