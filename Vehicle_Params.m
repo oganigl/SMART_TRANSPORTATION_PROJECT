@@ -15,6 +15,10 @@ global g
 global rho
 global theta
 global v
+global A
+global B
+global K
+global N
 
 global Ts
 %%% Vehicle geometry 
@@ -51,11 +55,6 @@ delta_input = 0; % Yaw angle
 %%%% Discrete time 
 Ts = 0.01;
 
-%%% Optimizer Parameters
-Q = diag([1, 1]);
-R = 1;
-
-
 theta = deg2rad(7.0); % Slope
 
 udry = [1.11, 23.99, 0.52];
@@ -63,7 +62,20 @@ uwet = [0.687, 33.822, 0.347];
 uice = [0.19, 94.13, 0.06];
 
 Feed_Forward_activate = 0;
+MPC_LQR_activate = 1; % negative and zero : MPC , positive LQR
 Vx_ini = 0;
 v = 1;
 addpath(genpath("Functions"));
 run("controller_creation.m")
+
+
+
+%% LQR
+% LQR parameters
+vx_ref = 10;
+Q_LQR = diag([1 1]);
+R_LQR = 1;
+
+
+% Compute controller
+[A, B, K, N] = LQR_design(Q_LQR, R_LQR, vx_ref);
