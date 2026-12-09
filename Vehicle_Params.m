@@ -26,6 +26,12 @@ global pathindex
 %%% TRACK PATH %%%%
 
 load('Track.mat');
+
+X0   = Track.X(1);
+Y0   = Track.Y(1);
+yaw0 = atan2(Track.Y(20)-Track.Y(1), Track.X(20)-Track.X(1));
+
+
 pathindex = 1;
 %%% Vehicle geometry 
 m = 1400;     %Kg
