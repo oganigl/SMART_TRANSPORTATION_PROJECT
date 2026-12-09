@@ -21,6 +21,12 @@ global K
 global N
 
 global Ts
+global Track
+global pathindex
+%%% TRACK PATH %%%%
+
+load('Track.mat');
+pathindex = 1;
 %%% Vehicle geometry 
 m = 1400;     %Kg
 Iz = 1960;    %kg*m^2
@@ -66,6 +72,7 @@ MPC_LQR_activate = 1; % negative and zero : MPC , positive LQR
 Vx_ini = 0;
 v = 1;
 addpath(genpath("Functions"));
+addpath(genpath("yalmip"));
 run("controller_creation.m")
 
 

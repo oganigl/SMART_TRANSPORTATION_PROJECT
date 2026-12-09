@@ -1,5 +1,6 @@
 function Ref = purePursuitRefGen_v1(Xgl,Ygl,YawHead,Vx,Beta,tp)
     global Track;
+    global pathindex;
     Xpath = Track.X;
     Ypath = Track.Y;
     if abs(Vx)<0.05
@@ -9,8 +10,6 @@ function Ref = purePursuitRefGen_v1(Xgl,Ygl,YawHead,Vx,Beta,tp)
     
     V = sqrt(Vx^2+Vy^2);
     L = tp*V; %Lookahead distance
-    
-    global pathindex
        
     % Find new Path Index
     pathindex = findMinDist(Xgl,Ygl,Xpath,Ypath,pathindex);
