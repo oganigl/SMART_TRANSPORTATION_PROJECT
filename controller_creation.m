@@ -24,7 +24,9 @@ objective = 0;
 for k = 1:N
     constraints = [constraints, x{k+1} == Ad_param*x{k} + Bd_param*u{k}];
     error_x = x{k+1} - [0; dPsiRef_param];
-    objective = objective + (C*error_x)'*Q*(C*error_x) + norm(R*u{k},1);
+    % objective = objective + (C*error_x)'*Q*(C*error_x) + norm(R*u{k},1);
+
+    objective = objective + (C*error_x)'*Q*(C*error_x) + u{k}'*R*u{k};
     constraints = [constraints, -deg2rad(25) <= u{k} <= +deg2rad(25)];
 end
 
@@ -34,3 +36,4 @@ solutions_out = {[u{:}], [x{:}]};
 
 ops = sdpsettings('verbose', 0);
 controller = optimizer(constraints, objective, ops, parameters_in, solutions_out);
+
