@@ -14,6 +14,7 @@ global Caf;
 global Car;
 global controller;
 Ts = 0.01;
+vx = max(vx, 0.5);   % avoid division by 0 (Vx_ini = 0 at t=0)
 
 %%%%%%%%%%%% Construct matrix A %%%%%%%%%%%%%%
 a= -(Caf+Car);
@@ -32,11 +33,15 @@ Bd= Ts*B;
 %%%%%%%%%%% 
 x0 =[betha;dpsi];
 
-[solutions] = controller(x0,dPsiRef,Ad,Bd);
+[solutions, errorcode] = controller(x0,dPsiRef,oldu,Ad,Bd);
 
 Umpc = solutions{1};
 Xmpc = solutions{2};
 
+if errorcode ~= 0 || any(isnan(Umpc))   % solver failed: keep previous steering
+    u = oldu;
+    return;
+end
 
 %%%%%% assign the output %%%%%%
 u = Umpc(1);

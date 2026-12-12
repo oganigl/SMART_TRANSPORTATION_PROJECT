@@ -15,6 +15,11 @@ global g
 global rho
 global theta
 global v
+global Track
+global pathindex
+
+load('Track.mat');
+pathindex=1;
 
 %%% Vehicle geometry 
 m = 1400;     %Kg
@@ -46,7 +51,7 @@ rho = 1.225; %  kg/m3
 step_sim = 1;
 time_sim = 10;
 w_input = 5; % Angular speed in the wheels
-delta_input = 0; % Yaw angle
+delta_input = deg2rad(60); % Yaw angle
 
 
 theta = 0; % Slope
