@@ -86,7 +86,7 @@ run("controller_creation.m")
 %% LQR
 % LQR parameters
 vx_ref = 10;
-Q_LQR = diag([1 1]);
+Q_LQR = diag([10 10]);
 R_LQR = 1;
 
 
