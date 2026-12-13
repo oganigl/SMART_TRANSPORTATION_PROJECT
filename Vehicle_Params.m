@@ -23,6 +23,7 @@ global N
 global Ts
 global Track
 global pathindex
+global Tp
 %%% TRACK PATH %%%%
 
 load('Track.mat');
@@ -89,6 +90,14 @@ vx_ref = 10;
 Q_LQR = diag([10 10]);
 R_LQR = 1;
 
-
+%%% Trajectory Look %%%
+Tp = 1;
 % Compute controller
 [A, B, K, N] = LQR_design(Q_LQR, R_LQR, vx_ref);
+
+
+%%% Switches %%%%
+Lateral_Control = 1;
+Longitudinal_Control = 1;
+Simulation = 1;
+Trajectory_Following = 1;
