@@ -75,11 +75,12 @@ uice = [0.19, 94.13, 0.06];
 
 Feed_Forward_activate = 0;
 MPC_LQR_activate = 1; % negative and zero : MPC , positive LQR
-Vx_ini = 0;
+Vx_ini = 10;
 v = 1;
 addpath(genpath("Functions"));
 addpath(genpath("yalmip"));
 run("controller_creation.m")
+R = 0.30;
 
 
 
@@ -87,7 +88,7 @@ run("controller_creation.m")
 % LQR parameters
 vx_ref = 10;
 Q_LQR = diag([10 10]);
-R_LQR = 1;
+R_LQR = 10;
 
 
 % Compute controller
