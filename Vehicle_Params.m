@@ -28,9 +28,13 @@ global Tp
 
 load('Track.mat');
 
-X0   = Track.X(1);
-Y0   = Track.Y(1);
-yaw0 = atan2(Track.Y(20)-Track.Y(1), Track.X(20)-Track.X(1));
+%X0   = Track.X(1);
+%Y0   = Track.Y(1);
+%yaw0 = atan2(Track.Y(20)-Track.Y(1), Track.X(20)-Track.X(1));
+
+X0   = 0;
+Y0   = 0;
+yaw0 = 0;
 
 
 pathindex = 1;
@@ -62,13 +66,13 @@ rho = 1.225; %  kg/m3
 %%simulation parameters
 step_sim = 1;
 time_sim = 10;
-w_input = 5; % Angular speed in the wheels
-delta_input = 0; % Yaw angle
+w_input = 50; % Angular speed in the wheels
+delta_input = deg2rad(15); % Yaw angle
 
 %%%% Discrete time 
 Ts = 0.01;
 
-theta = deg2rad(7.0); % Slope
+theta = 0.0; % Slope
 
 udry = [1.11, 23.99, 0.52];
 uwet = [0.687, 33.822, 0.347];
@@ -76,7 +80,7 @@ uice = [0.19, 94.13, 0.06];
 
 Feed_Forward_activate = 0;
 MPC_LQR_activate = 1; % negative and zero : MPC , positive LQR
-Vx_ini = 0;
+Vx_ini = 0.0;
 v = 1;
 addpath(genpath("Functions"));
 addpath(genpath("yalmip"));
