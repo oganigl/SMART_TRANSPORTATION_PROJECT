@@ -1,10 +1,10 @@
 function Fx = Fx_calculate_linear(vx,w)
-global Clambda R,
+global Clambda Radius,
 
-if (R*w >= vx)
-    lambda = (R*w - vx) / max(abs(R*w), 1e-2);
+if (Radius*w >= vx)
+    lambda = (Radius*w - vx) / max(abs(Radius*w), 1e-2);
 else
-    lambda = (R*w - vx) / max(abs(vx), 1e-2);
+    lambda = (Radius*w - vx) / max(abs(vx), 1e-2);
 end
 lambda = min(max(lambda, -1), 1);
 Fx = Clambda * lambda;

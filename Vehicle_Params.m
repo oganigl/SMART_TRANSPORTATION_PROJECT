@@ -7,7 +7,7 @@ global lr
 global Cd
 global Af
 global Cr
-global R
+global Radius
 global Clambda
 global Caf
 global Car
@@ -46,7 +46,7 @@ Af = 2.14;
 Cr = 0.015;
 
 %%% Longitudinal Params 
-R = 0.30;       %m wheel radius
+Radius = 0.30;       %m wheel radius
 Clambda = 66100;  %N*rad^-1
 
 %%% Lateral Params 
